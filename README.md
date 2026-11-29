@@ -9,11 +9,11 @@
 
 | Enrolment no. | Name |
 |---|---|
-| S24CSEU0691 | Ishita Tayal |
-| S24CSEU0791 | Gauranvi Mehra |
 | S24CSEU0844 | Darsh Jasoria |
 | S24CSEU0701 | Aryan Gahlot |
 | S24CSEU0745 | Harsh Chauhan |
+| S24CSEU0691 | Ishita Tayal |
+| S24CSEU0791 | Gauranvi Mehra |
 
 ## Problem
 
