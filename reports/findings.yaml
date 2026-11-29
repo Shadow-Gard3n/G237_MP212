@@ -1,0 +1,62 @@
+# MP212 findings --- fill in every value, keep every key.
+# The marking tool reads this file. Write null only where the comment says so.
+# Use the exact column names and group values from your data files.
+
+group_id: "G237"          # your group id, e.g. "G042"
+problem_id: "MP212"
+
+data_issues:
+  # For each of the 7 kinds: present: true or false.
+  # If present is false, leave the other values as null.
+  leaking_column:
+    present: true
+    column: metres_checked_at_folding           # the column that must not be used as a feature
+  unit_mixup:
+    present: true
+    column: loom_age_yr           # the column recorded in a different unit
+    group_value: Shed 2      # the value of shed whose rows are affected
+    factor: 12           # wrong value = right value x factor
+  sentinel_value:
+    present: true
+    column: weaver_exp_yr
+    value: -1
+    count: 35            # how many rows have it
+  duplicate_rows:
+    present: false
+    count: null            # number of EXTRA copies (rows you would delete)
+  stuck_sensor:
+    present: false
+    column: null
+    start_date: null
+    end_date: null         # last date with the stuck value, YYYY-MM-DD
+  target_typos:
+    present: false
+    count: null            # rows whose target was typed 10 times too big
+  spelling_variants:
+    present: true
+    column: fabric
+    true_levels: 3
+
+tracking:
+  experiment_name: MP212_Power_Loom_v1
+  best_run_id: 87462aa7ac064e9aaccacce13a6861f5
+  registered_model_name: MP212_Power_Loom_Model
+  champion_version: 1
+
+monitoring:
+  psi:                     # cleaned train.csv vs later.csv, 10 bins
+    loom_age_yr: null
+    thread_count: null
+    power_cuts_min: null
+    weaver_exp_yr: null
+    humidity_pct: null
+    shift_hours: null
+  most_drifted_feature: null
+  mae_by_group:            # v1 on later.csv, per value of shed
+    'Shed 1': null
+    'Shed 2': null
+    'Shed 3': null
+  worst_served_group: null
+  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
+  mae_v2_on_check: null    # v2 on the same rows
+  decision: null           # promote or keep

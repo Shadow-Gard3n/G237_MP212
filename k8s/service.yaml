@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mp212-svc
+spec:
+  selector:
+    app: mp212-api
+  ports:
+    - port: 80
+      targetPort: 8000
