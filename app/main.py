@@ -77,7 +77,6 @@ def get_logger(name: str = "mp212-api") -> logging.Logger:
 
 log = get_logger()
 
-
 class PredictRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
